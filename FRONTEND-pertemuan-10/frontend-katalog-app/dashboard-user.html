@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard User - UMKM Pertanian</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="dashboard-page">
+
+    <nav class="dashboard-nav">
+        <h2>UMKM Pertanian</h2>
+
+        <div>
+            <a href="index.html">Halaman Utama</a>
+            <a href="dashboard-admin.html">Dashboard Admin</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+            <h1>Selamat Datang di Katalog UMKM Pertanian!</h1>
+            <p>
+                Temukan berbagai produk pertanian berkualitas
+                dari UMKM lokal Indonesia.
+            </p>
+        </section>
+
+        <section class="dashboard-card">
+
+            <h3>Daftar Produk Pertanian</h3>
+            <p>Lihat dan cari produk yang tersedia.</p>
+
+            <div class="row">
+                <input
+                    type="text"
+                    id="user-search-input"
+                    placeholder="Cari nama produk..."
+                    style="flex: 1;"
+                >
+
+                <button id="user-btn-search" type="button">
+                    Cari
+                </button>
+
+                <button
+                    id="user-btn-reset"
+                    type="button"
+                    class="btn-reset"
+                >
+                    Reset
+                </button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama Produk</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                    </tr>
+                </thead>
+
+                <tbody id="user-product-tbody">
+                    <tr>
+                        <td colspan="4">Memuat data produk...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="row pagination">
+                <span id="user-pagination-info">
+                    Halaman 1 dari 1
+                </span>
+
+                <div>
+                    <button
+                        id="user-btn-prev"
+                        type="button"
+                        disabled
+                    >
+                        &laquo; Sebelumnya
+                    </button>
+
+                    <button
+                        id="user-btn-next"
+                        type="button"
+                        disabled
+                    >
+                        Berikutnya &raquo;
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="dashboard-footer">
+        Katalog Produk UMKM Pertanian © 2026
+    </footer>
+
+    <script type="module" src="assets/js/dashboard-user.js"></script>
+
+</body>
+</html>

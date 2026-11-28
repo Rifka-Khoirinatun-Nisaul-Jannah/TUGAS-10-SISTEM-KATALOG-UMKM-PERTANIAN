@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk Terintegrasi - REST API Flask & MySQL</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <nav class="main-navigation">
+    <h2>Katalog UMKM Pertanian</h2>
+
+    <div>
+        <a href="dashboard-admin.html">Dashboard Admin</a>
+        <a href="dashboard-user.html">Dashboard User</a>
+    </div>
+    </nav>
+
+    <h2>1. Input Transaksi Multi-Tabel (Kategori + Produk)</h2>
+
+    <div class="card">
+        <form id="transaction-form" class="row">
+            <input
+                type="text"
+                id="category_name"
+                placeholder="Nama Kategori (misal: Elektronik)"
+                required
+            >
+
+            <input
+                type="text"
+                id="product_name"
+                placeholder="Nama Produk (misal: Keyboard Mechanical)"
+                required
+            >
+
+            <input
+                type="number"
+                id="price"
+                placeholder="Harga (Rp)"
+                required
+            >
+
+            <button type="submit">
+                Simpan Transaksi (POST)
+            </button>
+        </form>
+
+        <small id="feedback-msg"></small>
+    </div>
+
+
+    <h2>2. Daftar Katalog Produk (Pagination & Filtering Server-Side)</h2>
+
+    <div class="row">
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Cari nama produk (ilike)..."
+            style="flex: 1;"
+        >
+
+        <button id="btn-search" type="button">
+            Cari (GET)
+        </button>
+
+        <button id="btn-reset" type="button" class="btn-reset">
+            Reset
+        </button>
+    </div>
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nama Produk</th>
+                <th>Kategori (Relasi 1:N)</th>
+                <th>Harga</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody id="product-tbody">
+            <tr>
+                <td colspan="5">
+                    Memuat data dari server Flask...
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <div class="row pagination">
+        <span id="pagination-info">
+            Halaman 1 dari 1 (Total: 0 item)
+        </span>
+
+        <div>
+            <button id="btn-prev" type="button" disabled>
+                &laquo; Sebelumnya
+            </button>
+
+            <button id="btn-next" type="button" disabled>
+                Berikutnya &raquo;
+            </button>
+        </div>
+    </div>
+
+
+    <script type="module" src="assets/js/main.js"></script>
+
+</body>
+</html>
+ 
